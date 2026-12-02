@@ -25,7 +25,7 @@ Alle Bilder nutzen dieselbe Stilvorgabe, damit sie zusammenpassen:
 ## Neue Grafik erzeugen
 
 ```bash
-agy -p "Generate one image with your image generation tool and name it <name>. Do not write code and do not draw it with Python or SVG; use real AI image generation. Motif: <Motiv>. <Stilvorgabe von oben>" --model gemini-3.8-flash-medium --print-timeout 240s
+agy -p "Generate one image with your image generation tool and name it <name>. Do not write code and do not draw it with Python or SVG; use real AI image generation. Motif: <Motiv>. <Stilvorgabe von oben>" --model gemini-4-hydrogen-low --print-timeout 240s
 ```
 
 Die CLI legt das Bild unter `~/.gemini/antigravity-cli/brain/<Sitzung>/<name>_<Zeitstempel>.jpg`
