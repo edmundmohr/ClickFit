@@ -18,7 +18,7 @@ run_one() {
   [[ -f "out/$id.jpg" ]] && return 0
   local name="cf_${id//-/_}"
   agy -p "Generate one image with your image generation tool and name it $name. Do not write code and do not draw it with Python or SVG; use real AI image generation. Motif: $motif $STYLE" \
-    --model gemini-3.8-flash-medium --print-timeout 300s > "logs/$id.txt" 2>&1 < /dev/null
+    --model gemini-4-hydrogen-low --print-timeout 300s > "logs/$id.txt" 2>&1 < /dev/null
   # Kontingent des Abos aufgebraucht: Serie beenden, der nächste Lauf macht hier weiter.
   if grep -q "RESOURCE_EXHAUSTED" "logs/$id.txt"; then
     touch quota.flag
