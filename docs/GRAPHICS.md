@@ -54,7 +54,9 @@ kein Text. Anders als bei den Schmuckgrafiken ist hier eine Person zu sehen.
 ### Erzeugen
 
 - `scripts/illustrations/motifs.tsv`: eine Zeile pro Übung (Kennung, englische Bildbeschreibung
-  mit Blickwinkel). Bisher die 78 Standardübungen (Priorität 1).
+  mit Blickwinkel) für die 78 Standardübungen (Priorität 1, alle abgenommen).
+- `scripts/illustrations/motifs-priority-2.tsv`: dasselbe Format für die 124 Übungen mit
+  Priorität 2 (Bilder noch offen). Priorität 3 folgt danach.
 - `scripts/illustrations/generate.sh <Arbeitsordner> <motifs.tsv>`: ruft die Antigravity-CLI je
   Übung auf, legt das Ergebnis verkleinert in `out/<id>.jpg` ab, überspringt vorhandene Bilder und
   endet, sobald das Bild-Kontingent des Abos aufgebraucht ist.
