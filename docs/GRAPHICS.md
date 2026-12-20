@@ -56,9 +56,13 @@ kein Text. Anders als bei den Schmuckgrafiken ist hier eine Person zu sehen.
 - `scripts/illustrations/motifs.tsv`: eine Zeile pro Übung (Kennung, englische Bildbeschreibung
   mit Blickwinkel) für die 78 Standardübungen (Priorität 1, alle abgenommen).
 - `scripts/illustrations/motifs-priority-2.tsv`: dasselbe Format für die 124 Übungen mit
-  Priorität 2 (Bilder in Arbeit).
+  Priorität 2.
 - `scripts/illustrations/motifs-priority-3.tsv`: dasselbe Format für die 30 Übungen mit
-  Priorität 3 (Bilder noch offen).
+  Priorität 3.
+
+Stand: 225 von 232 Übungen haben ein abgenommenes Bild. Es fehlen noch Seitbeugen (Kurzhantel),
+Klimmzug im Untergriff, Copenhagen Plank, Good Mornings (Langhantel), Knieheben am Barren, Plank
+mit Schultertippen und Fersentippen.
 - `scripts/illustrations/generate.sh <Arbeitsordner> <motifs.tsv>`: ruft die Antigravity-CLI je
   Übung auf, legt das Ergebnis verkleinert in `out/<id>.jpg` ab, überspringt vorhandene Bilder und
   endet, sobald das Bild-Kontingent des Abos aufgebraucht ist.
