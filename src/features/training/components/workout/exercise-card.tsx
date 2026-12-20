@@ -1,11 +1,20 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { CircleDotIcon, FlameIcon, InfoIcon, PlusIcon, StickyNoteIcon } from "lucide-react";
+import {
+  CheckCircle2Icon,
+  ChevronDownIcon,
+  CircleDotIcon,
+  FlameIcon,
+  InfoIcon,
+  PlusIcon,
+  StickyNoteIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { detectRecords } from "@/domain/training/records";
 import type { ExerciseFeedback } from "@/domain/training/types";
+import { cn } from "cn";
 import { formatClock, formatDayShort, formatNumber } from "@/lib/format";
 import { toDisplayWeight, unitSystemOf } from "@/lib/units";
 import { ExerciseCheckIn } from "./exercise-check-in";
@@ -40,6 +49,9 @@ interface ExerciseCardProps {
   /** Nach dem letzten Satz nach Anstrengung und RIR fragen. */
   checkIn: boolean;
   onFeedback: (feedback: ExerciseFeedback) => void;
+  /** Aufgeklappt zeigt die Karte alle Sätze; eingeklappt nur Übung und Fortschritt. */
+  expanded: boolean;
+  onToggleExpanded: () => void;
 }
 
 export function ExerciseCard({
@@ -55,6 +67,8 @@ export function ExerciseCard({
   onOpenPlates,
   checkIn,
   onFeedback,
+  expanded,
+  onToggleExpanded,
 }: ExerciseCardProps) {
   const t = useTranslations();
   const showWeight = usesWeight(exercise.type);
@@ -62,6 +76,9 @@ export function ExerciseCard({
   const unit = t(`training.units.${exercise.unit}`);
   const isTimed = exercise.type === "duration";
   const done = isExerciseDone(exercise);
+  const workSets = exercise.sets.filter((set) => set.type !== "warmup");
+  const completedWorkSets = workSets.filter((set) => set.completed).length;
+  const detailsId = `exercise-${exercise.id}-details`;
 
   const weightColumn =
     exercise.type === "weighted_bodyweight"
@@ -79,10 +96,49 @@ export function ExerciseCard({
     .join(" · ");
 
   return (
-    <Card id={`exercise-${exercise.id}`} className="scroll-mt-20">
-      <CardHeader className="gap-1">
-        <div className="flex items-start justify-between gap-2">
-          <CardTitle className="text-lg leading-tight">{exercise.name}</CardTitle>
+    <Card id={`exercise-${exercise.id}`} className={cn("scroll-mt-20", expanded ? null : "gap-0 py-3")}>
+      <CardHeader className={cn("gap-1", expanded ? null : "px-4")}>
+        <div className="flex items-start gap-1">
+          <button
+            type="button"
+            onClick={onToggleExpanded}
+            aria-expanded={expanded}
+            aria-controls={detailsId}
+            className="-ml-1 flex min-h-11 min-w-0 flex-1 items-start gap-2 rounded-md pl-1 text-left"
+          >
+            <ChevronDownIcon
+              aria-hidden
+              className={cn(
+                "text-muted-foreground mt-0.5 size-5 shrink-0 transition-transform",
+                expanded ? null : "-rotate-90",
+              )}
+            />
+            <span className="grid min-w-0 flex-1 gap-1">
+              <CardTitle className="text-lg leading-tight">{exercise.name}</CardTitle>
+              <span className="text-muted-foreground text-sm">
+                {t(isTimed ? "training.prescriptionSeconds" : "training.prescription", {
+                  sets: workSets.length,
+                  repMin: exercise.repMin,
+                  repMax: exercise.repMax,
+                })}
+                {" · "}
+                {t("workout.rirTarget", { rir: exercise.targetRir })}
+                {" · "}
+                {t("workout.rest", { time: formatClock(exercise.restSeconds) })}
+              </span>
+              {expanded ? null : (
+                <span
+                  className={cn(
+                    "flex items-center gap-1 text-sm",
+                    done ? "text-primary font-medium" : "text-muted-foreground",
+                  )}
+                >
+                  {done ? <CheckCircle2Icon aria-hidden className="size-4" /> : null}
+                  {t("workout.progress", { done: completedWorkSets, total: workSets.length })}
+                </span>
+              )}
+            </span>
+          </button>
           <button
             type="button"
             onClick={onOpenInfo}
@@ -92,27 +148,20 @@ export function ExerciseCard({
             <InfoIcon className="size-5" aria-hidden />
           </button>
         </div>
-        <p className="text-muted-foreground text-sm">
-          {t(isTimed ? "training.prescriptionSeconds" : "training.prescription", {
-            sets: exercise.sets.filter((set) => set.type !== "warmup").length,
-            repMin: exercise.repMin,
-            repMax: exercise.repMax,
-          })}
-          {" · "}
-          {t("workout.rirTarget", { rir: exercise.targetRir })}
-          {" · "}
-          {t("workout.rest", { time: formatClock(exercise.restSeconds) })}
-        </p>
-        <p className="text-sm">
-          {exercise.previous && previousText
-            ? `${t("workout.previous", { date: formatDayShort(exercise.previous.date) })}: ${previousText}`
-            : t(exercise.hasTargetWeight ? "workout.noPreviousPlanned" : "workout.noPrevious")}
-        </p>
-        {exercise.note ? (
-          <p className="bg-secondary rounded-md px-3 py-2 text-sm whitespace-pre-line">{exercise.note}</p>
+        {expanded ? (
+          <>
+            <p className="text-sm">
+              {exercise.previous && previousText
+                ? `${t("workout.previous", { date: formatDayShort(exercise.previous.date) })}: ${previousText}`
+                : t(exercise.hasTargetWeight ? "workout.noPreviousPlanned" : "workout.noPrevious")}
+            </p>
+            {exercise.note ? (
+              <p className="bg-secondary rounded-md px-3 py-2 text-sm whitespace-pre-line">{exercise.note}</p>
+            ) : null}
+          </>
         ) : null}
       </CardHeader>
-      <CardContent className="grid gap-2">
+      <CardContent id={detailsId} hidden={!expanded} className="grid gap-2">
         <div
           aria-hidden
           className={

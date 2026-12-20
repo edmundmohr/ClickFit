@@ -27,6 +27,7 @@
   "target": "Ziel: {target}",
   "rest": "Pause {time}",
   "rirTarget": "RIR {rir}",
+  "progress": "{done} von {total} Sätzen erledigt",
   "previous": "Letztes Mal ({date})",
   "noPrevious": "Erstes Training mit dieser Übung: Wähle ein Gewicht, das du sauber schaffst.",
   "noPreviousPlanned": "Erstes Training mit dieser Übung: Das Gewicht ist der Startwert aus deiner Routine. Fühlt es sich zu leicht oder zu schwer an, passe es einfach an.",
