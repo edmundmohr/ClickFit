@@ -72,3 +72,11 @@ und in die Liste.
 
 Das Bild-Kontingent des Abos ist knapp (einige Bilder je Fünf-Stunden-Fenster, dazu eine Grenze
 über mehrere Tage). Die Serie läuft deshalb in Etappen.
+
+### Erzeugen über die Gemini-API
+
+Ohne Abo-Kontingent, dafür nach Verbrauch abgerechnet:
+`scripts/illustrations/generate-api.py <Arbeitsordner> <motifs.tsv> [--model MODELL] [--only id1,id2]`.
+Der Schlüssel steht nur lokal in `~/.config/clickfit/gemini-api-key` (Rechte 600), nie im Repo.
+Das Skript schickt `style-reference.jpg` als Stilvorlage mit, legt Bilder wie `generate.sh` in
+`out/` und `orig/` ab und überspringt vorhandene. Standardmodell ist `gemini-3-pro-image`.
