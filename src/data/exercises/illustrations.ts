@@ -49,6 +49,8 @@ export const ILLUSTRATED_EXERCISE_IDS: readonly string[] = [
   "hanging-knee-raise",
   "hip-abduction-machine",
   "hip-adduction-machine",
+  "incline-barbell-bench-press",
+  "incline-dumbbell-bench-press",
   "kettlebell-swing",
   "lat-pulldown",
   "leg-extension",
