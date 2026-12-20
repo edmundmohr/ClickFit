@@ -302,6 +302,10 @@ Typprüfung nicht an ihnen scheitert.
   Minuten), bis der erste Satz abgehakt ist. `buildWarmup` (`src/domain/mobility/warmup.ts`)
   leitet aus den Bewegungsmustern der Übungen die Körperbereiche ab und wählt dazu bis zu fünf
   überwiegend bewegte Übungen aus `src/data/mobility/warmup.ts`. Es wird nichts gespeichert.
+- **Übungskarten im Training:** Jede Übung lässt sich über ihren Kopf ein- und ausklappen.
+  Aufgeklappt ist zu Beginn nur die erste offene Übung (`nextOpenIds` in
+  `workout-state.ts`); nach dem letzten Satz klappt die nächste auf, die fertige nach der
+  Abfrage zu. Der Zustand lebt nur in der Ansicht und wird nicht gespeichert.
 - **Zyklus:** Die Phase wird rein nach Kalender aus dem letzten Periodenbeginn geschätzt. Die
   Angaben lassen sich jederzeit samt Abschalten löschen.
 

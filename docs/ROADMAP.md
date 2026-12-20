@@ -187,3 +187,7 @@ Grenzen:
 - Startgewicht neuer Pläne: Ein erzeugter Plan schätzt für noch nie trainierte Übungen ein
   vorsichtiges Zielgewicht aus Körpergewicht, Geschlecht, Alter, Erfahrung, Ziel und Beschwerden.
   Keine Migration.
+- Übungen im laufenden Training ein- und ausklappbar: Eingeklappt zeigt eine Karte nur Übung,
+  Vorgabe und Fortschritt („2 von 3 Sätzen erledigt“), ein Tipp auf den Kopf klappt die Sätze
+  auf. Beim Start ist die erste offene Übung (bei Supersatz/Zirkel die Gruppe) aufgeklappt; nach
+  dem letzten Satz klappt die nächste auf und die fertige nach der Abfrage zu. Keine Migration.

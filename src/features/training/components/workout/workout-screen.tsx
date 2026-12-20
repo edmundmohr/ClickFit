@@ -31,6 +31,7 @@ import { WarmupCard, type WarmupPlan } from "./warmup-card";
 import { WorkoutSummary } from "./workout-summary";
 import {
   newSetFrom,
+  nextOpenIds,
   parseReps,
   parseWeightKg,
   setsToPrefill,
@@ -84,6 +85,19 @@ export function WorkoutScreen({ view, unitSystem, userId, checkIn, warmup }: Wor
   const [forgottenDismissed, setForgottenDismissed] = useState(false);
   const [warmupClosed, setWarmupClosed] = useState(false);
   const [pending, startTransition] = useTransition();
+  // Aufgeklappte Übungen: im laufenden Training die erste offene, sonst alle zu.
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(
+    () => new Set(view.status === "in_progress" ? nextOpenIds(exercises) : []),
+  );
+  const setExpandedFor = (ids: readonly string[], open: boolean) =>
+    setExpanded((current) => {
+      const next = new Set(current);
+      for (const id of ids) {
+        if (open) next.add(id);
+        else next.delete(id);
+      }
+      return next;
+    });
 
   const startedAt = new Date(view.startedAt);
   const openSets = exercises.reduce(
@@ -151,6 +165,8 @@ export function WorkoutScreen({ view, unitSystem, userId, checkIn, warmup }: Wor
   /** Abfrage nach der Übung: über die Warteschlange, damit sie auch ohne Netz ankommt. */
   function saveFeedback(exerciseId: string, feedback: ExerciseFeedback) {
     dispatch({ type: "feedback", exerciseId, feedback });
+    // Beide Angaben gemacht: Die Übung klappt zu, weiter geht es mit der nächsten.
+    if (feedback.effort !== null && feedback.rir !== null) setExpandedFor([exerciseId], false);
     const engine = getSyncEngine();
     void engine
       .enqueue({ type: "exercise.feedback", payload: { workoutExerciseId: exerciseId, ...feedback } })
@@ -194,6 +210,20 @@ export function WorkoutScreen({ view, unitSystem, userId, checkIn, warmup }: Wor
       });
     }
     if (!inProgress) return;
+    // Letzter Arbeitssatz der Übung: die nächste offene Übung aufklappen. Ohne Abfrage klappt
+    // die fertige Übung gleich zu, sonst nach der Abfrage.
+    const exerciseDone =
+      set.type !== "warmup" &&
+      exercise.sets.every((item) => item.type === "warmup" || item.id === setId || item.completed);
+    if (exerciseDone) {
+      const doneNow = exercises.map((item) =>
+        item.id === exerciseId
+          ? { ...item, sets: item.sets.map((entry) => (entry.id === setId ? { ...entry, completed: true } : entry)) }
+          : item,
+      );
+      setExpandedFor(nextOpenIds(doneNow, exerciseId), true);
+      if (!checkIn) setExpandedFor([exerciseId], false);
+    }
     // Der Tipp ist die Nutzeraktion, die iOS für den späteren Signalton verlangt.
     alertSignal.prime();
     if (openSets <= 1) {
@@ -214,6 +244,7 @@ export function WorkoutScreen({ view, unitSystem, userId, checkIn, warmup }: Wor
       timer.stop();
       const upcoming = exercises.find((item) => item.id === next.nextId);
       if (upcoming) toast.info(t("workout.group.next", { name: upcoming.name }));
+      setExpandedFor([next.nextId], true);
       document.getElementById(`exercise-${next.nextId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
@@ -330,6 +361,8 @@ export function WorkoutScreen({ view, unitSystem, userId, checkIn, warmup }: Wor
       onOpenPlates={exercise.bar ? () => setPlatesFor(exercise.id) : undefined}
       checkIn={checkIn && inProgress}
       onFeedback={(feedback) => saveFeedback(exercise.id, feedback)}
+      expanded={expanded.has(exercise.id)}
+      onToggleExpanded={() => setExpandedFor([exercise.id], !expanded.has(exercise.id))}
     />
   );
 

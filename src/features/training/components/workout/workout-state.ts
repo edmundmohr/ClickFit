@@ -232,3 +232,19 @@ export function toGroupMember(exercise: ExerciseDraft) {
     totalSets: work.length,
   };
 }
+
+/**
+ * Welche Übungen aufgeklappt starten: die erste noch offene, bei Supersatz/Zirkel die ganze
+ * Gruppe. `skipId` überspringt eine Übung (die gerade abgeschlossene).
+ */
+export function nextOpenIds(
+  exercises: readonly Pick<ExerciseDraft, "id" | "groupId" | "sets">[],
+  skipId?: string,
+): string[] {
+  const next = exercises.find((exercise) => exercise.id !== skipId && !isExerciseDone(exercise));
+  if (!next) return [];
+  if (next.groupId === null) return [next.id];
+  return exercises
+    .filter((exercise) => exercise.groupId === next.groupId && !isExerciseDone(exercise))
+    .map((exercise) => exercise.id);
+}
