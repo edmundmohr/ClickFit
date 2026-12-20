@@ -28,8 +28,9 @@ STYLE = (
     "the same bright lime green (#a3e635) as clean simple shapes. Only the pose, the viewing "
     "angle and the equipment change. 4:3 landscape, whole body and all equipment fully visible "
     "and centred. Anatomically correct: exactly two arms and two legs, natural joints, each "
-    "hand holds its equipment. No text, no letters, no numbers, no logos, no arrows, only one "
-    "person."
+    "hand holds its equipment. Show only the equipment the motif names; if it names none, show no "
+    "equipment at all (no dumbbells, kettlebells, weight plates or mats). No text, no letters, no "
+    "numbers, no logos, no arrows, exactly one person."
 )
 
 
