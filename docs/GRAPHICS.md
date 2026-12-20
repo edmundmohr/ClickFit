@@ -56,9 +56,12 @@ kein Text. Anders als bei den Schmuckgrafiken ist hier eine Person zu sehen.
 - `scripts/illustrations/motifs.tsv`: eine Zeile pro Übung (Kennung, englische Bildbeschreibung
   mit Blickwinkel) für die 78 Standardübungen (Priorität 1, alle abgenommen).
 - `scripts/illustrations/motifs-priority-2.tsv`: dasselbe Format für die 124 Übungen mit
-  Priorität 2 (Bilder in Arbeit).
+  Priorität 2.
 - `scripts/illustrations/motifs-priority-3.tsv`: dasselbe Format für die 30 Übungen mit
-  Priorität 3 (Bilder noch offen).
+  Priorität 3.
+
+Stand: 230 von 232 Übungen haben ein abgenommenes Bild. Es fehlen noch Copenhagen Plank und
+Good Mornings (Langhantel); das Modell zeichnet dort nach vier Runden weiter falsche Haltungen.
 - `scripts/illustrations/generate.sh <Arbeitsordner> <motifs.tsv>`: ruft die Antigravity-CLI je
   Übung auf, legt das Ergebnis verkleinert in `out/<id>.jpg` ab, überspringt vorhandene Bilder und
   endet, sobald das Bild-Kontingent des Abos aufgebraucht ist.
@@ -72,3 +75,11 @@ und in die Liste.
 
 Das Bild-Kontingent des Abos ist knapp (einige Bilder je Fünf-Stunden-Fenster, dazu eine Grenze
 über mehrere Tage). Die Serie läuft deshalb in Etappen.
+
+### Erzeugen über die Gemini-API
+
+Ohne Abo-Kontingent, dafür nach Verbrauch abgerechnet:
+`scripts/illustrations/generate-api.py <Arbeitsordner> <motifs.tsv> [--model MODELL] [--only id1,id2]`.
+Der Schlüssel steht nur lokal in `~/.config/clickfit/gemini-api-key` (Rechte 600), nie im Repo.
+Das Skript schickt `style-reference.jpg` als Stilvorlage mit, legt Bilder wie `generate.sh` in
+`out/` und `orig/` ab und überspringt vorhandene. Standardmodell ist `gemini-3-pro-image`.

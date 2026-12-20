@@ -53,3 +53,4 @@ seed-users.local.json
 # generated / local
 /public/sw.js
 /backups/
+__pycache__/
